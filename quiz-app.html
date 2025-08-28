@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .question {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            background-color: #f8f9fa;
+        }
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: #ced4da;
+        }
+        .option.selected {
+            border-color: #4F46E5;
+            background-color: rgba(79, 70, 229, 0.1);
+        }
+        .option.correct {
+            border-color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        .option.incorrect {
+            border-color: #EF4444;
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+        #progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="hero-section-sub">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white">
+                    <h1 class="display-4 fw-bold">Quiz App</h1>
+                    <p class="lead">Test Your Knowledge</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5 fade-in-section">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="quiz-container">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div>Question <span id="current-question">1</span>/<span id="total-questions">5</span></div>
+                        <div>Score: <span id="score">0</span></div>
+                    </div>
+
+                    <div class="progress mb-4">
+                        <div id="progress" class="progress-bar" style="width: 20%"></div>
+                    </div>
+
+                    <div class="question" id="question">Loading question...</div>
+
+                    <div id="options-container">
+                       
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button id="prev-btn" class="btn btn-outline-secondary" disabled>Previous</button>
+                        <button id="next-btn" class="btn btn-primary">Next</button>
+                    </div>
+                </div>
+
+                <div id="result-container" class="text-center mt-5" style="display: none;">
+                    <h2>Quiz Completed!</h2>
+                    <p class="lead">Your final score is: <span id="final-score">0</span>/<span id="max-score">0</span></p>
+                    <button id="restart-btn" class="btn btn-primary">Restart Quiz</button>
+                    <a href="projects.html" class="btn btn-outline-primary ms-2">Back to Projects</a>
+                </div>
+
+                <div class="project-details mt-5">
+                    <h3>About This Project</h3>
+                    <p>This interactive quiz application tests your knowledge of web development concepts with immediate feedback.</p>
+
+                    <h4 class="mt-4">Features:</h4>
+                    <ul>
+                        <li>Multiple-choice questions with randomized order</li>
+                        <li>Real-time scoring</li>
+                        <li>Progress tracking</li>
+                        <li>Visual feedback for correct/incorrect answers</li>
+                        <li>Ability to restart the quiz</li>
+                    </ul>
+
+                    <h4 class="mt-4">Technologies Used:</h4>
+                    <div class="tech-tags mb-4">
+                        <span class="badge bg-primary">HTML5</span>
+                        <span class="badge bg-danger">CSS3</span>
+                        <span class="badge bg-warning">JavaScript</span>
+                        <span class="badge bg-info">DOM Manipulation</span>
+                    </div>
+                    <a href="projects.html" class="btn btn-primary">Back to Projects</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script>
+        // ===== Quiz Data =====
+    const quizData = [
+        { question: "What does HTML stand for?", options: ["Hyper Text Markup Language","Home Tool Markup Language","Hyperlinks and Text Markup Language","Hyper Text Makeup Language"], answer: 0 },
+        { question: "Which CSS property controls the text size?", options: ["font-style","text-size","font-size","text-style"], answer: 2 },
+        { question: "Which of the following is NOT a JavaScript data type?", options: ["Number","String","Boolean","Float"], answer: 3 },
+        { question: "What does CSS stand for?", options: ["Colorful Style Sheets","Creative Style Sheets","Cascading Style Sheets","Computer Style Sheets"], answer: 2 },
+        { question: "Which HTML tag is used for creating an unordered list?", options: ["<ol>","<ul>","<li>","<list>"], answer: 1 }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedOption = null;
+    let userAnswers = Array(quizData.length).fill(null);
+
+    // Elements
+    const questionEl = document.getElementById('question');
+    const optionsContainer = document.getElementById('options-container');
+    const currentEl = document.getElementById('current-question');
+    const totalEl = document.getElementById('total-questions');
+    const scoreEl = document.getElementById('score');
+    const progressEl = document.getElementById('progress');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const resultContainer = document.getElementById('result-container');
+    const finalScoreEl = document.getElementById('final-score');
+    const maxScoreEl = document.getElementById('max-score');
+    const restartBtn = document.getElementById('restart-btn');
+
+    totalEl.textContent = quizData.length;
+
+    function loadQuestion() {
+        const q = quizData[currentQuestion];
+        questionEl.textContent = q.question;
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option';
+            btn.textContent = opt;
+            if (userAnswers[currentQuestion] === i) btn.classList.add('selected');
+            btn.addEventListener('click', () => selectOption(i));
+            optionsContainer.appendChild(btn);
+        });
+
+        currentEl.textContent = currentQuestion + 1;
+        progressEl.style.width = `${((currentQuestion+1)/quizData.length)*100}%`;
+        prevBtn.disabled = currentQuestion === 0;
+        nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish' : 'Next';
+    }
+
+    function selectOption(index) {
+        selectedOption = index;
+        userAnswers[currentQuestion] = index;
+        document.querySelectorAll('.option').forEach((opt, i) => opt.classList.toggle('selected', i === index));
+    }
+
+    prevBtn.addEventListener('click', () => {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            selectedOption = userAnswers[currentQuestion];
+            loadQuestion();
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (selectedOption === null && currentQuestion < quizData.length) {
+            alert('Please select an option');
+            return;
+        }
+
+        if (currentQuestion < quizData.length - 1) {
+            checkAnswer();
+            currentQuestion++;
+            selectedOption = userAnswers[currentQuestion];
+            loadQuestion();
+        } else {
+            checkAnswer();
+            showResult();
+        }
+    });
+
+    function checkAnswer() {
+        if (selectedOption === quizData[currentQuestion].answer) {
+            score++;
+            scoreEl.textContent = score;
+        }
+    }
+
+    function showResult() {
+        document.querySelector('.quiz-container').style.display = 'none';
+        resultContainer.style.display = 'block';
+        finalScoreEl.textContent = score;
+        maxScoreEl.textContent = quizData.length;
+    }
+
+    restartBtn.addEventListener('click', () => {
+        currentQuestion = 0;
+        score = 0;
+        selectedOption = null;
+        userAnswers = Array(quizData.length).fill(null);
+        scoreEl.textContent = score;
+        document.querySelector('.quiz-container').style.display = 'block';
+        resultContainer.style.display = 'none';
+        loadQuestion();
+    });
+
+     loadQuestion();
+    
+     </script>
+    <script src="script.js"></script>
+</body>
+</html>

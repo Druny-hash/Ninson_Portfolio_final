@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do App - Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-placeholder" role="banner"></div>
+
+    <section class="hero-section-sub">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white">
+                    <h1 class="display-4 fw-bold">To-Do App</h1>
+                    <p class="lead">Task Management Application</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container my-5 fade-in-section" role="main">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <section class="todo-container" aria-labelledby="tasks-heading">
+                    <h3 id="tasks-heading" class="text-center mb-4">
+                        <i class="bi bi-check-square me-2" aria-hidden="true"></i>My Tasks
+                    </h3>
+
+                    <div class="input-group mb-4">
+                        <input type="text" id="todo-input" class="form-control" placeholder="Add a new task..." maxlength="100" aria-label="New task">
+                        <button class="btn btn-primary" id="add-btn" aria-label="Add task">
+                            <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Add
+                        </button>
+                    </div>
+
+                    <div id="todo-list" class="todo-list" role="list" aria-live="polite">
+                        <div class="text-center text-muted py-5" id="no-tasks-placeholder">
+                            <i class="bi bi-clipboard-check display-4" aria-hidden="true"></i>
+                            <p class="mt-2">No tasks yet. Add one above to get started!</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small id="task-count" class="text-muted" aria-live="polite">0 tasks</small>
+                        <button class="btn btn-sm btn-outline-danger" id="clear-all" aria-label="Clear all tasks">
+                            <i class="bi bi-trash me-1" aria-hidden="true"></i>Clear All
+                        </button>
+                    </div>
+                </section>
+
+                <section class="project-details mt-5">
+                    <h3>About This Project</h3>
+                    <p>This To-Do application demonstrates CRUD operations (Create, Read, Update, Delete) using JavaScript. It showcases dynamic DOM manipulation, event handling, and data management in memory.</p>
+
+                    <h4 class="mt-4">Features:</h4>
+                    <ul>
+                        <li>Add new tasks with the input field or Enter key</li>
+                        <li>Mark tasks as complete by checking the checkbox</li>
+                        <li>Delete individual tasks using the delete button</li>
+                        <li>Track completion progress with task counter</li>
+                        <li>Clear all tasks at once with confirmation</li>
+                        <li>Responsive design with smooth animations</li>
+                    </ul>
+
+                    <h4 class="mt-4">Key JavaScript Concepts Used:</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li><strong>Array Management:</strong> Storing and manipulating tasks</li>
+                                <li><strong>DOM Creation:</strong> Dynamically creating elements</li>
+                                <li><strong>Event Delegation:</strong> Handling dynamic content events</li>
+                                <li><strong>Data Filtering:</strong> Counting completed tasks</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li><strong>Form Handling:</strong> Input validation and submission</li>
+                                <li><strong>State Management:</strong> Tracking task states</li>
+                                <li><strong>User Feedback:</strong> Visual confirmations</li>
+                                <li><strong>Keyboard Events:</strong> Enter key functionality</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4">Code Snippet:</h4>
+                    <pre class="code-block p-3 bg-light border rounded"><code>function renderTodos() {
+    todoList.innerHTML = '';
+    todos.forEach((todo, index) => {
+        const todoItem = document.createElement('div');
+        todoItem.className = `todo-item d-flex justify-content-between align-items-center ${todo.completed ? 'completed' : ''}`;
+        todoItem.innerHTML = `
+            &lt;div class="form-check"&gt;
+                &lt;input class="form-check-input" type="checkbox" ${todo.completed ? 'checked' : ''} data-index="${index}" id="todo-${index}"&gt;
+                &lt;label class="form-check-label" for="todo-${index}"&gt;${todo.text}&lt;/label&gt;
+            &lt;/div&gt;
+            &lt;button class="btn btn-sm btn-danger delete-btn" data-index="${index}"&gt;
+                &lt;i class="bi bi-trash"&gt;&lt;/i&gt;
+            &lt;/button&gt;
+        `;
+        todoList.appendChild(todoItem);
+    });
+    updateTaskCount();
+}</code></pre>
+
+                    <h4 class="mt-4">Technologies Used:</h4>
+                    <div class="tech-tags mb-4">
+                        <span class="badge bg-primary">HTML5</span>
+                        <span class="badge bg-danger">CSS3</span>
+                        <span class="badge bg-warning">JavaScript</span>
+                        <span class="badge bg-info">DOM Manipulation</span>
+                        <span class="badge bg-success">Bootstrap 5</span>
+                        <span class="badge bg-secondary">Bootstrap Icons</span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="projects.html" class="btn btn-primary" aria-label="Back to Projects">
+                            <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Back to Projects
+                        </a>
+                        <a href="digital-clock.html" class="btn btn-outline-secondary" aria-label="Previous Project">
+                            <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Previous Project
+                        </a>
+                        <a href="quiz-app.html" class="btn btn-outline-secondary" aria-label="Next Project">
+                            <i class="bi bi-arrow-right me-2" aria-hidden="true"></i>Next Project
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder" role="contentinfo"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const todoInput = document.getElementById('todo-input');
+            const addBtn = document.getElementById('add-btn');
+            const todoList = document.getElementById('todo-list');
+            const taskCount = document.getElementById('task-count');
+            const clearAll = document.getElementById('clear-all');
+
+            let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+            function renderTodos() {
+                todoList.innerHTML = '';
+                todos.forEach((todo, index) => {
+                    const todoItem = document.createElement('div');
+                    todoItem.className = `todo-item d-flex justify-content-between align-items-center ${todo.completed ? 'completed' : ''}`;
+                    todoItem.innerHTML = `
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" ${todo.completed ? 'checked' : ''} id="todo-${index}">
+                            <label class="form-check-label" for="todo-${index}">${todo.text}</label>
+                        </div>
+                        <button class="btn btn-sm btn-danger delete-btn">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    `;
+                    todoList.appendChild(todoItem);
+
+                    const checkbox = todoItem.querySelector('.form-check-input');
+                    const deleteBtn = todoItem.querySelector('.delete-btn');
+
+                    checkbox.addEventListener('change', () => {
+                        todos[index].completed = checkbox.checked;
+                        saveTodos();
+                        renderTodos(); 
+                    });
+
+                    deleteBtn.addEventListener('click', () => {
+                        todos.splice(index, 1);
+                        saveTodos();
+                        renderTodos();
+                    });
+                });
+
+                updateTaskCount();
+            }
+
+            function saveTodos() {
+                localStorage.setItem('todos', JSON.stringify(todos));
+            }
+
+            function updateTaskCount() {
+                const total = todos.length;
+                const completed = todos.filter(todo => todo.completed).length;
+                taskCount.textContent = `${completed} of ${total} tasks completed`;
+            }
+
+            addBtn.addEventListener('click', () => {
+                const text = todoInput.value.trim();
+                if (text) {
+                    todos.push({ text, completed: false });
+                    saveTodos();
+                    renderTodos();
+                    todoInput.value = '';
+                    todoInput.focus();
+                }
+            });
+
+            todoInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addBtn.click();
+                }
+            });
+
+            clearAll.addEventListener('click', () => {
+                if (todos.length > 0 && confirm('Are you sure you want to delete all tasks?')) {
+                    todos = [];
+                    saveTodos();
+                    renderTodos();
+                }
+            });
+
+            renderTodos();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

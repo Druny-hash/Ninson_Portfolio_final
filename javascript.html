@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript - Full Stack Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header-placeholder" role="banner"></div>
+
+    <section class="hero-section-sub">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white">
+                    <h1 class="display-4 fw-bold">JavaScript - Making Websites Interactive</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="content" class="container my-5 fade-in-section" role="main">
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h3>What is JavaScript?</h3>
+                <p>JavaScript is what brings websites to life! While HTML is the structure and CSS is the styling, Javascript handles all the interactive stuff - clicking buttons, validation forms, animations, and responding to user actions.</p>
+                <p>JavaScript can also change content oon the page, respond to events (like clicks), and even communicate with servers. It's what makes modern websites feel dynamic and responsive.</p>
+
+                <h4>Basic JavaScript Concepts</h4>
+                <ul>
+                    <li><strong>Variables</strong> - <code>let</code>, <code>const</code></li>
+                    <li><strong>Functions</strong> - reusable blocks of code</li>
+                    <li><strong>Events</strong> - e.g. clicks and key presses</li>
+                    <li><strong>DOM manipulation</strong> - updating HTML elements</li>
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <div class="alert alert-warning">
+                    <h5><i class="bi bi-play-circle me-2"></i>Try the Interactive Examples Below!</h5>
+                    <p>All examples use JavaScript. Interact with the buttons and form to see behavior driven by script.js.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-5">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Interactive JavaScript Examples</h2>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card project-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Example 1: Button Click Counter</h5>
+                            <p>This button counts how many times you click it:</p>
+                            <button id="clickButton" class="btn btn-primary" aria-live="polite">Click me! Count: 0</button>
+                            <button id="resetButton" class="btn btn-secondary ms-2">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card project-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Example 2: Color Changer</h5>
+                            <p>Click the button to change the background color:</p>
+                            <div id="colorBox" class="p-4 text-center border rounded mb-2" style="background-color: #f8f9fa;">
+                                This box will change colors!
+                            </div>
+                            <button id="colorButton" class="btn btn-success">Change Color</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card project-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Example 3: Simple Form Validation</h5>
+                            <p>Try submitting this form with empty fields or an invalid email:</p>
+                            <form id="validationForm" class="row g-3" novalidate>
+                                <div class="col-md-4">
+                                    <label for="userName" class="form-label">Name:</label>
+                                    <input type="text" id="userName" class="form-control" placeholder="Enter your name" aria-describedby="nameError">
+                                    <div id="nameError" class="text-danger small" role="status" aria-live="polite"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="userEmail" class="form-label">Email:</label>
+                                    <input type="email" id="userEmail" class="form-control" placeholder="Enter your email" aria-describedby="emailError">
+                                    <div id="emailError" class="text-danger small" role="status" aria-live="polite"></div>
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-warning">Submit Form</button>
+                                </div>
+                            </form>
+                            <div id="formSuccess" class="alert alert-success mt-3" style="display: none;" role="status" aria-live="polite">
+                                <strong>Success!</strong> Form submitted successfully!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card project-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Example 4: Show/Hide Content</h5>
+                            <button id="toggleButton" class="btn btn-info" aria-expanded="false">Show Hidden Content</button>
+                            <div id="hiddenContent" class="mt-3 p-3 bg-light rounded" style="display: none;">
+                                <h6>Surprise! 🎉</h6>
+                                <p>This content was hidden and now it's visible thanks to JavaScript!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="col-md-6">
+                <div class="card project-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Example 5: Simple Calculator</h5>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="number" id="num1" class="form-control" placeholder="First number">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" id="num2" class="form-control" placeholder="Second number">
+                            </div>
+                            <div class="col-3"><button data-op="+" class="btn btn-success w-100" style="height: 45px;">Add</button></div>
+                            <div class="col-3"><button data-op="-" class="btn btn-warning w-100" style="height: 45px;">Sub</button></div>
+                            <div class="col-3"><button data-op="*" class="btn btn-info w-100" style="height: 45px;">Multiply</button></div>
+                            <div class="col-3"><button data-op="/" class="btn btn-danger w-100" style="height: 45px;">Divide</button></div>
+                            <div class="col-12"><button id="clearCalc" class="btn btn-secondary w-100" style="height: 45px;">Clear</button></div>
+                        </div>
+                        <div id="calcResult" class="mt-3 p-2 bg-light rounded text-center">Result will appear here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </div>
+    </section>
+
+        <section class="mt-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3>The JavaScript Code Behind These Examples</h3>
+                    <p>These snippets are illustrative; the full behavior is implemented in <code>script.js</code>:</p>
+                    <pre class="code-block p-3 bg-light border rounded"><code>// Example 1: Button click counter
+let clickCount = 0;
+document.getElementById('clickButton').addEventListener('click', function() {
+    clickCount++;
+    this.textContent = `Click me! Count: ${clickCount}`;
+});
+
+    // Example 2: Color Changer
+let currentColorIndex = 0;
+const colors = ['#e3f2fd', '#f3e5f5', '#e8f5e8', '#fff3e0', '#fce4ec', '#f1f8e9'];
+const colorNames = ['Light Blue', 'Light Purple', 'Light Green', 'Light Orange', 'Light Pink', 'Light Lime'];
+document.getElementById('colorButton').addEventListener('click', function() {
+    currentColorIndex = (currentColorIndex + 1) % colors.length;
+    const box = document.getElementById('colorBox');
+    box.style.backgroundColor = colors[currentColorIndex];
+    box.textContent = `Now I'm ${colorNames[currentColorIndex]}!`;
+});
+
+  // Example 3: Form validation
+document.getElementById('validationForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent form from actually submitting
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    let isValid = true;
+
+    if (name === '') {
+        document.getElementById('nameError').textContent = 'Name is required';
+        isValid = false;
+    } else {
+        document.getElementById('nameError').textContent = '';
+    }
+
+    if (!email.includes('@')) {
+        document.getElementById('emailError').textContent = 'Please enter a valid email';
+        isValid = false;
+    } else {
+        document.getElementById('emailError').textContent = '';
+    }
+
+    if (isValid) {
+        document.getElementById('formSuccess').style.display = 'block';
+    }
+});  
+
+// Example 4: Show/hide content
+document.getElementById('toggleButton').addEventListener('click', function() {
+    const content = document.getElementById('hiddenContent');
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        this.textContent = 'Hide Content';
+    } else {
+        content.style.display = 'none';
+        this.textContent = 'Show Hidden Content';
+    }
+});
+
+// Example 5: Calculator (Add, Subtract, Multiply, Divide)
+const operationButtons = document.querySelectorAll('[data-op]');
+operationButtons.forEach(button => {
+    button.addEventListener('click', function() {
+        const num1 = parseFloat(document.getElementById('num1').value);
+        const num2 = parseFloat(document.getElementById('num2').value);
+        const operation = this.getAttribute('data-op');
+        const resultBox = document.getElementById('calcResult');
+
+        if (isNaN(num1) || isNaN(num2)) {
+            resultBox.innerHTML = 'Please enter valid numbers!';
+            return;
+        }
+
+        let result;
+        switch (operation) {
+            case '+':
+                result = num1 + num2;
+                break;
+            case '-':
+                result = num1 - num2;
+                break;
+            case '*':
+                result = num1 * num2;
+                break;
+            case '/':
+                if (num2 === 0) {
+                    resultBox.innerHTML = 'Cannot divide by zero!';
+                    return;
+                }
+                result = num1 / num2;
+                break;
+        }
+
+        resultBox.innerHTML = `${num1} ${operation} ${num2} = ${result}`;
+    });
+});</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concepts & Summary -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary"><i class="bi bi-code-slash me-2"></i>Key JavaScript Concepts</h3>
+                        <ul>
+                            <li><strong>Variables:</strong> <code>let</code>, <code>const</code></li>
+                            <li><strong>Functions:</strong> reusable blocks</li>
+                            <li><strong>Events:</strong> <code>addEventListener</code></li>
+                            <li><strong>DOM Selection:</strong> <code>document.getElementById()</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-secondary"><i class="bi bi-lightning-charge me-2"></i>What Makes JavaScript Powerful</h3>
+                        <ul>
+                            <li>Live DOM updates</li>
+                            <li>Event-driven behavior</li>
+                            <li>Client-side validation</li>
+                            <li>AJAX / fetch for server communication</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder" role="contentinfo"></div>
+
+    <script>
+        
+        let clickCount = 0;
+        const clickButton = document.getElementById('clickButton');
+        const resetButton = document.getElementById('resetButton');
+        if (clickButton) {
+            clickButton.addEventListener('click', function () {
+                clickCount++;
+                this.textContent = `Click me! Count: ${clickCount}`;
+                this.classList.add('btn-success');
+                this.classList.remove('btn-primary');
+            });
+        }
+        if (resetButton) {
+            resetButton.addEventListener('click', function () {
+                clickCount = 0;
+                clickButton.textContent = 'Click me! Count: 0';
+                clickButton.classList.add('btn-primary');
+                clickButton.classList.remove('btn-success');
+            });
+        }
+
+        const colorButton = document.getElementById('colorButton');
+        const colorBox = document.getElementById('colorBox');
+        const colors = ['#e3f2fd', '#f3e5f5', '#e8f5e8', '#fff3e0', '#fce4ec', '#f1f8e9'];
+        const colorNames = ['Light Blue', 'Light Purple', 'Light Green', 'Light Orange', 'Light Pink', 'Light Lime'];
+        let currentColorIndex = 0;
+        if (colorButton && colorBox) {
+            colorButton.addEventListener('click', () => {
+                currentColorIndex = (currentColorIndex + 1) % colors.length;
+                colorBox.style.backgroundColor = colors[currentColorIndex];
+                colorBox.textContent = `Now I'm ${colorNames[currentColorIndex]}!`;
+            });
+        }
+
+        const validationForm = document.getElementById('validationForm');
+        const nameInput = document.getElementById('userName');
+        const emailInput = document.getElementById('userEmail');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const formSuccess = document.getElementById('formSuccess');
+        if (validationForm) {
+            validationForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                let isValid = true;
+
+                nameError.textContent = '';
+                emailError.textContent = '';
+                formSuccess.style.display = 'none';
+
+                if (name === '' || name.length < 2) {
+                    nameError.textContent = 'Name must be at least 2 characters!';
+                    nameInput.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    nameInput.classList.remove('is-invalid');
+                    nameInput.classList.add('is-valid');
+                }
+
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    emailError.textContent = 'Please enter a valid email!';
+                    emailInput.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    emailInput.classList.remove('is-invalid');
+                    emailInput.classList.add('is-valid');
+                }
+
+                if (isValid) {
+                    formSuccess.style.display = 'block';
+                    formSuccess.innerHTML = `<strong>Success!</strong> Welcome ${name}!`;
+                    setTimeout(() => {
+                        validationForm.reset();
+                        nameInput.classList.remove('is-valid');
+                        emailInput.classList.remove('is-valid');
+                        formSuccess.style.display = 'none';
+                    }, 3000);
+                }
+            });
+        }
+
+        const toggleButton = document.getElementById('toggleButton');
+        const hiddenContent = document.getElementById('hiddenContent');
+        if (toggleButton && hiddenContent) {
+            toggleButton.addEventListener('click', () => {
+                if (hiddenContent.style.display === 'none' || hiddenContent.style.display === '') {
+                    hiddenContent.style.display = 'block';
+                    toggleButton.textContent = 'Hide Content';
+                    toggleButton.classList.replace('btn-info', 'btn-warning');
+                } else {
+                    hiddenContent.style.display = 'none';
+                    toggleButton.textContent = 'Show Hidden Content';
+                    toggleButton.classList.replace('btn-warning', 'btn-info');
+                }
+            });
+        }
+
+        const num1Input = document.getElementById('num1');
+        const num2Input = document.getElementById('num2');
+        const calcResult = document.getElementById('calcResult');
+        const clearButton = document.getElementById('clearCalc');
+        const opButtons = document.querySelectorAll('[data-op]');
+
+        opButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const num1 = parseFloat(num1Input.value);
+                const num2 = parseFloat(num2Input.value);
+                const op = button.dataset.op;
+                if (isNaN(num1) || isNaN(num2)) {
+                    calcResult.innerHTML = '<span class="text-danger">Please enter valid numbers!</span>';
+                    return;
+                }
+
+                let result;
+                if (op === '+') result = num1 + num2;
+                if (op === '-') result = num1 - num2;
+                if (op === '*') result = num1 * num2;
+                if (op === '/') {
+                    if (num2 === 0) {
+                        calcResult.innerHTML = 'Cannot divide by zero!';
+                        return;
+                    }
+                    result = num1 / num2;
+                }
+
+                calcResult.innerHTML = `<strong>${num1} ${op} ${num2} = ${result}</strong>`;
+            });
+        });
+
+        clearButton.addEventListener('click', () => {
+            num1Input.value = '';
+            num2Input.value = '';
+            calcResult.innerHTML = 'Result will appear here';
+        });
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

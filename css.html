@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS - Full Stack Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <section class="hero-section-sub">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white">
+                    <h1 class="display-4 fw-bold">CSS - Cascading Style Sheets</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container my-5 fade-in-section">
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h3>What is CSS?</h3>
+                <p>CSS is what makes websites look good! While HTML provides the structure, CSS controls the appearance - colors, fonts, layout, spacing, and more.</p>
+                <p>CSS works by selecting HTML elements and applying styles to them. You can think of it as painting and decorating your HTML skeleton.</p>
+                
+                <h4>CSS Syntax</h4>
+                <p>CSS follows this basic pattern:</p>
+                <pre class="code-block p-2 bg-light border rounded"><code>selector {
+    property: value;
+    another-property: another-value;
+}</code></pre>
+                
+                <h4>Three Ways to Add CSS</h4>
+                <ol>
+                    <li><strong>Inline</strong> - directly in HTML tags</li>
+                    <li><strong>Internal</strong> - in the <code>&lt;head&gt;</code> section</li>
+                    <li><strong>External</strong> - separate .css file (best practice)</li>
+                </ol>
+            </div>
+            <div class="col-md-6">
+                <h3>Styling Examples</h3>
+                
+                <div class="css-example-1 mb-4">
+                    <h4>Example 1: Basic Text Styling</h4>
+                    <p class="styled-text">This text has custom CSS applied to it!</p>
+                </div>
+                
+                <div class="css-example-2 mb-4">
+                    <h4>Example 2: The Box Model</h4>
+                    <div class="custom-box">
+                        This div shows padding, border, and margin
+                    </div>
+                </div>
+                
+                <div class="css-example-3 mb-4">
+                    <h4>Example 3: Interactive Button</h4>
+                    <button class="custom-button">Hover over me!</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3>The CSS Code for These Examples</h3>
+                <pre class="code-block p-3 bg-light border rounded"><code>/* Example 1: Basic text styling */
+.styled-text {
+    color: #007bff;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+/* Example 2: Box model demonstration */
+.custom-box {
+    background-color: #28a745;
+    color: white;
+    padding: 20px;          /* Space inside the box */
+    margin: 15px 0;         /* Space outside the box */
+    border: 3px solid #155724;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Example 3: Interactive button with hover effect */
+.custom-button {
+    background-color: #ffc107;
+    color: #212529;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.custom-button:hover {
+    background-color: #e0a800;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <h3>Common CSS Properties</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><strong>color</strong> - text color</li>
+                            <li><strong>background-color</strong> - background color</li>
+                            <li><strong>font-size</strong> - size of text</li>
+                            <li><strong>margin</strong> - space outside element</li>
+                            <li><strong>padding</strong> - space inside element</li>
+                            <li><strong>border</strong> - border around element</li>
+                            <li><strong>width/height</strong> - size of element</li>
+                            <li><strong>display</strong> - how element is displayed</li>
+                            <li><strong>position</strong> - positioning method</li>
+                            <li><strong>text-align</strong> - text alignment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3>CSS Selectors I Use</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><strong>element</strong> - <code>p { }</code> selects all paragraphs</li>
+                            <li><strong>class</strong> - <code>.my-class { }</code> selects elements with class="my-class"</li>
+                            <li><strong>id</strong> - <code>#my-id { }</code> selects element with id="my-id"</li>
+                            <li><strong>descendant</strong> - <code>div p { }</code> selects p inside div</li>
+                            <li><strong>hover</strong> - <code>button:hover { }</code> applies when hovering</li>
+                            <li><strong>universal</strong> - <code>* { }</code> selects all elements</li>
+                            <li><strong>attribute</strong> - <code>[type="text"] { }</code> selects by attribute</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="alert alert-success">
+                    <h5><i class="bi bi-palette me-2"></i>What I've Learned</h5>
+                    <p>CSS is incredibly powerful for controlling the visual presentation of web pages. The cascade and specificity rules determine which styles apply when there are conflicts.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
